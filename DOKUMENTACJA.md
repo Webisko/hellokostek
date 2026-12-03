@@ -1,7 +1,7 @@
 # Dokumentacja projektu Hello Kostek (Pracownia artystyczna i sklep)
 
-Data ostatniej aktualizacji: **26 listopada 2026 r.**  
-Status audytu i testów: **Kompleksowy audyt produkcyjny i niezależny double-check (`project-audit-master`): `php artisan test` 179/179 passed (1035 assertions), `npm run build` PASS (23 strony, kod wyjścia 0), `legacy-scan` 0 uwag, `npm audit --omit=dev` 0 podatności, `composer audit` 0 podatności, Lighthouse (live `https://hellokostek.pl/`) Accessibility 100 / Best Practices 100 / SEO 100 / Agentic Browsing 100**
+Data ostatniej aktualizacji: **3 grudnia 2026 r.**  
+Status audytu i testów: **Aktualizacja bezpieczeństwa (`Livewire v4.4.11`, `Filament v5.12.4`, `Laravel v13.45.0`): `php artisan test` 182/182 passed (1062 assertions), `composer audit` 0 podatności; wcześniejszy pełny audyt (`26.11.2026`): `npm run build` PASS (23 strony), `legacy-scan` 0 uwag, `npm audit --omit=dev` 0 podatności, Lighthouse (live `https://hellokostek.pl/`) Accessibility 100 / Best Practices 100 / SEO 100 / Agentic Browsing 100**
 
 ---
 
@@ -164,6 +164,10 @@ W pliku `backend/routes/console.php` zdefiniowano zadania cron (wszystkie z flag
 ---
 
 ## 11. Dziennik zmian (Changelog)
+
+### 3 grudnia 2026 r. – Aktualizacja bezpieczeństwa (`Livewire 4.4.11`, `Filament 5.12.4`, `Laravel 13.45.0`)
+* Podniesiono zależności backendu do **Laravel `v13.45.0`**, **Filament `v5.12.4`** oraz **Livewire `v4.4.11`** (`composer audit`: `0` podatności CVE), wdrożono paczki na `h93.seohost.pl` i potwierdzono status `ok` przez telemetrię `/api/_webisko-health`.
+* **Weryfikacja:** `php artisan test`: **182/182 passed (1062 assertions)**.
 
 ### 26 listopada 2026 r. – Kompleksowy 7-stopniowy audyt produkcyjny (`project-audit-master`)
 * **Prywatne załączniki zapytań o portret ([ContactInquiryController.php](file:///d:/Projekty/_KLIENCI/Hello%20Kostek/hello-kostek-dev/backend/app/Http/Controllers/Api/ContactInquiryController.php), [ContactInquiryAttachmentController.php](file:///d:/Projekty/_KLIENCI/Hello%20Kostek/hello-kostek-dev/backend/app/Http/Controllers/Admin/ContactInquiryAttachmentController.php), [web.php](file:///d:/Projekty/_KLIENCI/Hello%20Kostek/hello-kostek-dev/backend/routes/web.php), [ContactInquiryForm.php](file:///d:/Projekty/_KLIENCI/Hello%20Kostek/hello-kostek-dev/backend/app/Filament/Resources/ContactInquiries/Schemas/ContactInquiryForm.php), [new-inquiry-admin.blade.php](file:///d:/Projekty/_KLIENCI/Hello%20Kostek/hello-kostek-dev/backend/resources/views/emails/inquiries/new-inquiry-admin.blade.php)):** Przeniesiono zapis załączników zapytań z publicznego dysku `public` na prywatny dysk `local` (`contact-inquiries`) i dodano strumieniujący kontroler panelowy wyłącznie dla personelu (`isStaff()` z nagłówkiem `X-Content-Type-Options: nosniff` oraz fallbackiem dla starszych ścieżek `public/attachments/`). Ograniczono także `payload` w zapytaniach (maks. 25 kluczy, maks. 1000 znaków na wartość skalarną).
